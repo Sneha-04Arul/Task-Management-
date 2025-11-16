@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>Task Manager</h2>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('create')">Create Task</button>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page">
+        <h2>All Tasks</h2>
+
+        <input type="text" id="searchInput" placeholder="Search tasks..." onkeyup="searchTasks()">
+
+        <table>
+            <thead>
+                <tr>
+                    <th onclick="sortTable('title')">Title ⬍</th>
+                    <th onclick="sortTable('priority')">Priority ⬍</th>
+                    <th onclick="sortTable('date')">Due Date ⬍</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="taskTable"></tbody>
+        </table>
+
+        <div class="pagination">
+            <button onclick="prevPage()">Prev</button>
+            <span id="pageNum"></span>
+            <button onclick="nextPage()">Next</button>
+        </div>
+    </section>
+
+    <!-- Create/Edit Page -->
+    <section id="create" class="page hidden">
+        <h2 id="formTitle">Create Task</h2>
+
+        <form id="taskForm" onsubmit="saveTask(event)">
+            <input type="hidden" id="taskId">
+
+            <label>Task Title</label>
+            <input type="text" id="title" required>
+
+            <label>Description</label>
+            <textarea id="desc" required></textarea>
+
+            <label>Priority</label>
+            <select id="priority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <label>Due Date</label>
+            <input type="date" id="date" required>
+
+            <button type="submit">Save Task</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
